@@ -1,17 +1,36 @@
-# task_list_app
+# Список завдань (ЛР9, Google Antigravity)
 
-A new Flutter project.
+Flutter-застосунок із двома екранами: список завдань і форма додавання. Код згенерував агент Google Antigravity
+у режимі планування, а я перевірив план, скоригував його, протестував застосунок і провів одну ітерацію доопрацювання.
 
-## Getting Started
+## Що вміє
 
-This project is a starting point for a Flutter application.
+- додавати завдання з назвою і пріоритетом (низький / середній / високий);
+- позначати завдання виконаним (назва закреслюється);
+- видаляти свайпом вліво, з кнопкою «Скасувати» у SnackBar;
+- не пускає порожню назву і дубль (без урахування регістру й пробілів на краях).
 
-A few resources to get you started if this is your first Flutter project:
+## Структура
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+```
+lib/
+  main.dart                    ChangeNotifierProvider, маршрути
+  models/task.dart             модель Task
+  providers/task_provider.dart стан списку (ChangeNotifier)
+  screens/task_list_screen.dart
+  screens/add_task_screen.dart
+  widgets/priority_badge.dart  мітка пріоритету
+test/
+  task_provider_test.dart      unit-тести провайдера
+  widget_test.dart             тести екранів
+```
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Запуск
+
+```bash
+flutter pub get
+flutter run -d chrome
+flutter test
+```
+
+Flutter 3.50, Dart 3.14. Material-віджети імпортуються з `package:material_ui/material_ui.dart`.
