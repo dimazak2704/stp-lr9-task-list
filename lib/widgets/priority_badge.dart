@@ -37,8 +37,6 @@ class PriorityBadge extends StatelessWidget {
     };
   }
 
-  static String labelFor(String priority) => styleFor(priority).label;
-
   @override
   Widget build(BuildContext context) {
     final style = styleFor(priority);
